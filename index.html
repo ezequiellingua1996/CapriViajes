@@ -2637,7 +2637,7 @@ function renderPaqCard(p) {
   const tags = [
     p.vuelo === 'si' ? 'Vuelo' : '',
     (p.hotelIncluido !== undefined ? p.hotelIncluido === 'si' : (p.hoteles && p.hoteles.length > 0)) ? 'Hotel' : '',
-    si.some(i=>i.toLowerCase().includes('traslado')) ? 'Traslados' : '',
+    (!p.trasladoTipo && si.some(i=>i.toLowerCase().includes('traslado'))) ? 'Traslados' : '',
     p.trasladoTipo === 'aereo' ? '✈️ Traslado aéreo' : p.trasladoTipo === 'bus' ? '🚌 Traslado en bus' : '',
     si.some(i=>i.toLowerCase().includes('desayuno')) ? 'Desayuno' : '',
     si.some(i=>i.toLowerCase().includes('seguro')||i.toLowerCase().includes('asistencia')) ? 'Asistencia' : ''
@@ -2675,7 +2675,7 @@ function renderGrupCard(g) {
   const tags = [
     'Vuelo',
     (g.hotelIncluido !== undefined ? g.hotelIncluido === 'si' : (g.hoteles && g.hoteles.length > 0)) ? 'Hotel' : '',
-    inc.some(i=>i.toLowerCase().includes('traslado')) ? 'Traslados' : '',
+    (!g.trasladoTipo && inc.some(i=>i.toLowerCase().includes('traslado'))) ? 'Traslados' : '',
     g.trasladoTipo === 'aereo' ? '✈️ Traslado aéreo' : g.trasladoTipo === 'bus' ? '🚌 Traslado en bus' : '',
     'Guía incluido',
     inc.some(i=>i.toLowerCase().includes('seguro')||i.toLowerCase().includes('asistencia')) ? 'Asistencia' : ''
