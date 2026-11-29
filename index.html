@@ -2677,10 +2677,8 @@ function renderGrupCard(g) {
   const cupos = g.cupos ? `<span class="paq-tag">${escapeHtml(g.cupos)}</span>` : '';
   const inc = g.inc||[];
   const tags = [
-    g.trasladoTipo === 'bus' ? '' : 'Vuelo',
+    g.trasladoTipo === 'bus' ? 'Bus' : 'Vuelo',
     (g.hotelIncluido !== undefined ? g.hotelIncluido === 'si' : (g.hoteles && g.hoteles.length > 0)) ? 'Hotel' : '',
-    (!g.trasladoTipo && inc.some(i=>i.toLowerCase().includes('traslado'))) ? 'Traslados' : '',
-    g.trasladoTipo === 'aereo' ? '✈️ Traslado aéreo' : g.trasladoTipo === 'bus' ? '🚌 Traslado en bus' : '',
     inc.some(i=>i.toLowerCase().includes('guía')||i.toLowerCase().includes('guia')) ? 'Guía' : '',
     inc.some(i=>i.toLowerCase().includes('coordina')) ? 'Coordinación' : '',
     inc.some(i=>i.toLowerCase().includes('seguro')||i.toLowerCase().includes('asistencia')) ? 'Asistencia' : ''
