@@ -1944,9 +1944,9 @@ footer{background:var(--navy);color:rgba(255,255,255,0.6);padding:3.5rem 5% 2rem
     </div>
   </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js" integrity="sha384-iLddHTLokph6Omwoyid4XKxHaWa6w41BnoEj0q5oOrzmYPpHIKt1wyjReA7s//pP" crossorigin="anonymous"></script>
 <!-- Sanitiza el HTML de las notas de blog antes de insertarlo (el admin permite cargar HTML libre) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.15/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.15/purify.min.js" integrity="sha384-uUMu9JDY09vBzRf9SPcK2VgUj+W/70J6Soc+Dded5P474ElQ63iv9j5N3DE7Kp3N" crossorigin="anonymous"></script>
 <script src="supabase-config.js"></script>
 <script>
 // ===== DATA DE PAQUETES =====
@@ -1967,7 +1967,7 @@ function applyContactSettings(s) {
   setHref('.cd-email', s.email ? 'mailto:' + s.email : null);
   if (s.direccion || s.ciudad) {
     document.querySelectorAll('.cd-address-oneline').forEach(el => el.textContent = [s.direccion, s.ciudad].filter(Boolean).join(', '));
-    document.querySelectorAll('.cd-address-block').forEach(el => el.innerHTML = [s.direccion, s.ciudad].filter(Boolean).join('<br>'));
+    document.querySelectorAll('.cd-address-block').forEach(el => el.innerHTML = [s.direccion, s.ciudad].filter(Boolean).map(escapeHtml).join('<br>'));
   }
   setText('.cd-hours-oneline', s.horario);
   if (s.horario) document.querySelectorAll('.cd-hours-block').forEach(el => el.textContent = s.horario);
@@ -2070,7 +2070,7 @@ function renderDetallePrecio(p) {
   if (cuotasEl) {
     if (p.pagos && p.pagos.length) {
       cuotasEl.innerHTML = p.pagos.map(pg =>
-        `<div style="margin-bottom:0.5rem"><div style="font-size:0.65rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.08em">${pg.label}</div><div style="font-size:1.55rem;font-weight:800;color:white;line-height:1.1">${formatPrice(pg.monto, moneda)}</div></div><div style="border-top:1px solid rgba(255,255,255,0.15);margin:0.4rem 0"></div>`
+        `<div style="margin-bottom:0.5rem"><div style="font-size:0.65rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.08em">${escapeHtml(pg.label)}</div><div style="font-size:1.55rem;font-weight:800;color:white;line-height:1.1">${formatPrice(pg.monto, moneda)}</div></div><div style="border-top:1px solid rgba(255,255,255,0.15);margin:0.4rem 0"></div>`
       ).join("") + "";
     } else {
       const p1 = Math.round(basePrice * (p.grupal ? 0.45 : 0.40));
@@ -2109,7 +2109,7 @@ function showDetalle(id) {
   document.getElementById("det-hero-img").alt = p.title;
   document.getElementById("det-title").textContent = p.title;
   document.getElementById("det-sub").textContent = p.sub;
-  document.getElementById("det-badges").innerHTML = p.badges.map(b=>`<span class="paq-badge">${b}</span>`).join("");
+  document.getElementById("det-badges").innerHTML = p.badges.map(b=>`<span class="paq-badge">${escapeHtml(b)}</span>`).join("");
 
   const origin = document.querySelector(".page.active")?.id || "paquetes";
   document.getElementById("det-back-btn").onclick = () => { showPage(origin); return false; };
@@ -2117,17 +2117,17 @@ function showDetalle(id) {
   const infoItems = [];
   if (p.fechaSalida) infoItems.push(`<div class="det-info-item">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <div><span class="det-info-label">Salida</span><span class="det-info-val" id="det-info-salida-val">${formatFechaLarga(p.fechaSalida)}</span></div>
+      <div><span class="det-info-label">Salida</span><span class="det-info-val" id="det-info-salida-val">${escapeHtml(formatFechaLarga(p.fechaSalida))}</span></div>
     </div>`);
   if (p.fechaRegreso) infoItems.push(`<div class="det-info-item">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <div><span class="det-info-label">Regreso</span><span class="det-info-val" id="det-info-regreso-val">${formatFechaLarga(p.fechaRegreso)}</span></div>
+      <div><span class="det-info-label">Regreso</span><span class="det-info-val" id="det-info-regreso-val">${escapeHtml(formatFechaLarga(p.fechaRegreso))}</span></div>
     </div>`);
   if (p.lugarSalida) infoItems.push(`<div class="det-info-item">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <div><span class="det-info-label">Salida desde</span><span class="det-info-val">${p.lugarSalida}</span></div>
+      <div><span class="det-info-label">Salida desde</span><span class="det-info-val">${escapeHtml(p.lugarSalida)}</span></div>
     </div>`);
-  if (p.sub && p.sub.split("·")[0].trim()) infoItems.push(`<div class="det-info-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><span class="det-info-label">Duración</span><span class="det-info-val">${p.sub.split("·")[0].trim()}</span></div></div>`);
+  if (p.sub && p.sub.split("·")[0].trim()) infoItems.push(`<div class="det-info-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><span class="det-info-label">Duración</span><span class="det-info-val">${escapeHtml(p.sub.split("·")[0].trim())}</span></div></div>`);
   const infoStrip = document.getElementById("det-info-strip");
   infoStrip.innerHTML = infoItems.join("");
   infoStrip.style.display = infoItems.length ? "" : "none";
@@ -2146,19 +2146,19 @@ function showDetalle(id) {
     document.getElementById("det-vuelos").innerHTML = p.vuelos.map(v => `
       <div class="vuelo-itin-card">
         <div class="vuelo-itin-header">
-          <span class="vuelo-itin-dir ${v.dir==="IDA"?"ida":"vuelta"}">${v.dir}</span>
-          <span class="vuelo-itin-airline">${v.aero}${v.fecha ? ' · ' + formatFechaLarga(v.fecha) : ''}</span>
+          <span class="vuelo-itin-dir ${v.dir==="IDA"?"ida":"vuelta"}">${escapeHtml(v.dir)}</span>
+          <span class="vuelo-itin-airline">${escapeHtml(v.aero)}${v.fecha ? ' · ' + escapeHtml(formatFechaLarga(v.fecha)) : ''}</span>
         </div>
         <div class="vuelo-itin-route">
-          <span class="vuelo-city">${v.orig}</span>
+          <span class="vuelo-city">${escapeHtml(v.orig)}</span>
           <div class="vuelo-line">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            ${v.escala && v.escala!=="-" ? `<span style="position:absolute;top:-16px;font-size:0.65rem;color:var(--gray);background:var(--white);padding:0 4px">${v.escala}</span>` : ""}
+            ${v.escala && v.escala!=="-" ? `<span style="position:absolute;top:-16px;font-size:0.65rem;color:var(--gray);background:var(--white);padding:0 4px">${escapeHtml(v.escala)}</span>` : ""}
           </div>
-          <span class="vuelo-city">${v.dest}</span>
+          <span class="vuelo-city">${escapeHtml(v.dest)}</span>
         </div>
-        <div class="vuelo-time"><span>${v.salida}</span><span>${v.llegada}</span></div>
-        ${v.equipaje ? `<div class="vuelo-baggage"><div class="vuelo-baggage-icon">🎒</div><span>${v.equipaje}</span></div>` : ""}
+        <div class="vuelo-time"><span>${escapeHtml(v.salida)}</span><span>${escapeHtml(v.llegada)}</span></div>
+        ${v.equipaje ? `<div class="vuelo-baggage"><div class="vuelo-baggage-icon">🎒</div><span>${escapeHtml(v.equipaje)}</span></div>` : ""}
       </div>`).join("");
   } else {
     vuelosSection.style.display = "none";
@@ -2174,11 +2174,11 @@ function showDetalle(id) {
   document.getElementById("det-incluye").innerHTML = `
     ${hasSi ? `<div class="inc-box yes">
       <h4>¿Qué incluye?</h4>
-      ${p.incluye.si.map(i=>`<div class="inc-item"><span>✓</span><span>${i}</span></div>`).join("")}
+      ${p.incluye.si.map(i=>`<div class="inc-item"><span>✓</span><span>${escapeHtml(i)}</span></div>`).join("")}
     </div>` : ""}
     ${hasNo ? `<div class="inc-box no">
       <h4>No incluye</h4>
-      ${p.incluye.no.map(i=>`<div class="inc-item"><span>•</span><span>${i}</span></div>`).join("")}
+      ${p.incluye.no.map(i=>`<div class="inc-item"><span>•</span><span>${escapeHtml(i)}</span></div>`).join("")}
     </div>` : ""}`;
 
   // Excursiones
@@ -2186,7 +2186,7 @@ function showDetalle(id) {
   const hasExc = p.excursiones && p.excursiones.length > 0;
   if (hasExc) {
     excWrap.style.display = "";
-    document.getElementById("det-excursiones").innerHTML = `<h4>🌟 Experiencias incluidas</h4>${p.excursiones.map(e=>`<div class="excursion-item"><span>✦</span><span>${e}</span></div>`).join("")}`;
+    document.getElementById("det-excursiones").innerHTML = `<h4>🌟 Experiencias incluidas</h4>${p.excursiones.map(e=>`<div class="excursion-item"><span>✦</span><span>${escapeHtml(e)}</span></div>`).join("")}`;
   } else {
     excWrap.style.display = "none";
   }
@@ -2203,8 +2203,8 @@ function showDetalle(id) {
     document.getElementById("det-fechas-opciones").innerHTML = p.fechas.map((f,i) => `
       <div class="hotel-option ${i===0?"selected":""}" onclick="selectFecha(this,${i})" role="button" tabindex="0">
         <div class="hotel-option-body">
-          <div class="hotel-option-name">${formatFechaLarga(f.fecha)||"A consultar"}</div>
-          ${f.fechaRegreso ? `<div class="hotel-option-detail">Regreso: ${formatFechaLarga(f.fechaRegreso)}</div>` : ""}
+          <div class="hotel-option-name">${escapeHtml(formatFechaLarga(f.fecha))||"A consultar"}</div>
+          ${f.fechaRegreso ? `<div class="hotel-option-detail">Regreso: ${escapeHtml(formatFechaLarga(f.fechaRegreso))}</div>` : ""}
         </div>
         <div class="hotel-option-price">
           <div class="hotel-price-desde">Precio</div>
@@ -2236,9 +2236,9 @@ function showDetalle(id) {
         <div class="hotel-option ${i===0?"selected":""}" data-group="${gi}" data-ciudad="${escapeHtml(ciudad)}" onclick="selectHotel(this,${h.precio},${gi})" role="button" tabindex="0">
           <img class="hotel-option-img" src="${escapeHtml(h.img||DEFAULT_HOTEL_IMG)}" alt="${escapeHtml(h.nombre||'')}" onerror="this.style.background='#EEE'">
           <div class="hotel-option-body">
-            <div class="hotel-option-name">${h.nombre}</div>
-            <div class="hotel-option-detail">${h.detail}</div>
-            <div class="hotel-tags">${(h.tags||[]).map(t=>`<span class="hotel-tag-small">${t}</span>`).join("")}</div>
+            <div class="hotel-option-name">${escapeHtml(h.nombre)}</div>
+            <div class="hotel-option-detail">${escapeHtml(h.detail)}</div>
+            <div class="hotel-tags">${(h.tags||[]).map(t=>`<span class="hotel-tag-small">${escapeHtml(t)}</span>`).join("")}</div>
           </div>
           <div class="hotel-option-price">
             <div class="hotel-price-desde">Desde</div>
@@ -2277,8 +2277,8 @@ function showDetalle(id) {
   const fechasEl = document.getElementById("det-fechas-sidebar");
   if (fechasEl) {
     fechasEl.innerHTML = (p.fechaSalida||p.fechaRegreso) ? `
-      <div class="resumen-row"><span>Salida</span><span>${formatFechaLarga(p.fechaSalida)||"—"}</span></div>
-      <div class="resumen-row"><span>Regreso</span><span>${formatFechaLarga(p.fechaRegreso)||"—"}</span></div>` : "";
+      <div class="resumen-row"><span>Salida</span><span>${escapeHtml(formatFechaLarga(p.fechaSalida))||"—"}</span></div>
+      <div class="resumen-row"><span>Regreso</span><span>${escapeHtml(formatFechaLarga(p.fechaRegreso))||"—"}</span></div>` : "";
   }
 
   document.getElementById("det-resumen-sidebar").innerHTML = p.resumen;
