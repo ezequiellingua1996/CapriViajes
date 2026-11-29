@@ -647,6 +647,11 @@ body{font-family:"Inter",sans-serif;background:#F1F5F9;color:#1E293B;min-height:
           </div>
         </div>
         <div class="field-row">
+          <div class="field"><label>Medio de traslado</label>
+            <select id="paq-traslado-tipo"><option value="aereo">✈️ Aéreo</option><option value="bus">🚌 Bus</option></select>
+          </div>
+        </div>
+        <div class="field-row">
           <div class="field"><label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer"><input type="checkbox" id="paq-destacado" style="width:16px;height:16px"> Mostrar como destino en inicio</label></div>
           <div class="field"><label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer"><input type="checkbox" id="paq-feat" style="width:16px;height:16px"> Card grande (destacado visual)</label></div>
         </div>
@@ -704,13 +709,8 @@ body{font-family:"Inter",sans-serif;background:#F1F5F9;color:#1E293B;min-height:
         <div id="vuelos-list" style="display:flex;flex-direction:column;gap:0.75rem"></div>
         <button class="btn btn-ghost btn-sm" style="margin-top:0.5rem" onclick="addVueloRow()">+ Agregar tramo</button>
         <div class="hint" style="margin-top:0.3rem">Agregá ida y vuelta como tramos separados</div>
-        <div class="field-row" style="margin-top:0.75rem">
-          <div class="field"><label>Traslados in/out incluidos</label>
-            <select id="paq-traslado"><option value="si">Sí — incluidos en el paquete</option><option value="no">No</option></select>
-          </div>
-          <div class="field"><label>Medio de traslado</label>
-            <select id="paq-traslado-tipo"><option value="aereo">✈️ Aéreo</option><option value="bus">🚌 Bus</option></select>
-          </div>
+        <div class="field" style="margin-top:0.75rem"><label>Traslados in/out incluidos</label>
+          <select id="paq-traslado"><option value="si">Sí — incluidos en el paquete</option><option value="no">No</option></select>
         </div>
       </div>
 
@@ -797,6 +797,11 @@ body{font-family:"Inter",sans-serif;background:#F1F5F9;color:#1E293B;min-height:
           </div>
         </div>
         <div class="field-row">
+          <div class="field"><label>Medio de traslado</label>
+            <select id="mini-traslado-tipo"><option value="aereo">✈️ Aéreo</option><option value="bus">🚌 Bus</option></select>
+          </div>
+        </div>
+        <div class="field-row">
           <div class="field"><label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer"><input type="checkbox" id="mini-destacado" style="width:16px;height:16px"> Mostrar como destino en inicio</label></div>
           <div class="field"><label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer"><input type="checkbox" id="mini-feat" style="width:16px;height:16px"> Card grande (destacado visual)</label></div>
         </div>
@@ -854,13 +859,8 @@ body{font-family:"Inter",sans-serif;background:#F1F5F9;color:#1E293B;min-height:
         <div id="mini-vuelos-list" style="display:flex;flex-direction:column;gap:0.75rem"></div>
         <button class="btn btn-ghost btn-sm" style="margin-top:0.5rem" onclick="addVueloRow(null,'mini-vuelos-list')">+ Agregar tramo</button>
         <div class="hint" style="margin-top:0.3rem">Agregá ida y vuelta como tramos separados</div>
-        <div class="field-row" style="margin-top:0.75rem">
-          <div class="field"><label>Traslados in/out incluidos</label>
-            <select id="mini-traslado"><option value="si">Sí — incluidos en el paquete</option><option value="no">No</option></select>
-          </div>
-          <div class="field"><label>Medio de traslado</label>
-            <select id="mini-traslado-tipo"><option value="aereo">✈️ Aéreo</option><option value="bus">🚌 Bus</option></select>
-          </div>
+        <div class="field" style="margin-top:0.75rem"><label>Traslados in/out incluidos</label>
+          <select id="mini-traslado"><option value="si">Sí — incluidos en el paquete</option><option value="no">No</option></select>
         </div>
       </div>
 
