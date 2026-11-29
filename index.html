@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- CSP vía meta (GitHub Pages no permite headers HTTP propios). Incluye 'unsafe-inline' en script-src/style-src
+     porque todo el JS/CSS del sitio es inline (onclick, <style>, <script> sin src) — ver README para el detalle
+     del trade-off. Aun así bloquea carga de scripts/conexiones desde orígenes no listados. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <title>Capri Viajes | Agencia de viajes en Rosario</title>
 <meta name="description" content="Agencia de viajes en Rosario, Santa Fe con más de 15 años de experiencia. Paquetes nacionales e internacionales, salidas grupales y asesoramiento personalizado.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
