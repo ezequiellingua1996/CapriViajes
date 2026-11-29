@@ -979,6 +979,9 @@ body{font-family:"Inter",sans-serif;background:#F1F5F9;color:#1E293B;min-height:
         </div>
       </div>
       <div class="field-row">
+        <div class="field"><label>Guía incluido (texto que aparece en la tarjeta, dejar vacío si no incluye)</label><input type="text" id="grup-guia" placeholder="Ej: Guía en español"></div>
+      </div>
+      <div class="field-row">
         <div class="field"><label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer"><input type="checkbox" id="grup-destacado" style="width:16px;height:16px"> Mostrar como destino en inicio</label></div>
         <div class="field"><label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer"><input type="checkbox" id="grup-feat" style="width:16px;height:16px"> Card grande (destacado visual)</label></div>
       </div>
@@ -1968,7 +1971,7 @@ function deleteMini(i) { deletePaqLike('mini', i); }
 function openNewGrup() {
   document.getElementById('grup-edit-id').value = '';
   document.getElementById('modal-grup-title').textContent = 'Nuevo grupal';
-  ['grup-titulo','grup-fecha','grup-fecha-regreso','grup-dur','grup-precio','grup-cupos','grup-desc','grup-img','grup-lugar-salida','grup-operador','grup-badge'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['grup-titulo','grup-fecha','grup-fecha-regreso','grup-dur','grup-precio','grup-cupos','grup-desc','grup-img','grup-lugar-salida','grup-operador','grup-badge','grup-guia'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('grup-img-preview').removeAttribute('src');
   const gm=document.getElementById('grup-moneda'); if(gm) gm.value='USD';
   const gc=document.getElementById('grup-cat'); if(gc) gc.value='internacional';
@@ -2011,6 +2014,7 @@ function editGrup(i) {
   document.getElementById('grup-img').value = g.img||'';
   document.getElementById('grup-img-preview').src = g.img||'';
   const gba=document.getElementById('grup-badge'); if(gba) gba.value = g.badge||'';
+  const ggu=document.getElementById('grup-guia'); if(ggu) ggu.value = g.guia||'';
   const gac=document.getElementById('grup-activo'); if(gac) gac.checked = g.activo !== false;
   const ls = document.getElementById('grup-lugar-salida'); if(ls) ls.value = g.lugarSalida||'Rosario (ROS)';
   setIncLines('grup-inc-list', g.inc||[]);
@@ -2054,6 +2058,7 @@ function saveGrup() {
     desc: document.getElementById('grup-desc').value,
     img: document.getElementById('grup-img').value,
     badge: document.getElementById('grup-badge')?.value || '',
+    guia: document.getElementById('grup-guia')?.value || '',
     activo: document.getElementById('grup-activo')?.checked !== false,
     destacado: document.getElementById('grup-destacado')?.checked || false,
     feat: document.getElementById('grup-feat')?.checked || false,
